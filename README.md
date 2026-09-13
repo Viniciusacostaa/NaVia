@@ -56,10 +56,10 @@ SQL (SQL Server / PostgreSQL): Modelagem relacional para persistência de dados.
 
 Git & GitHub: Controle de versão e colaboração de código.
 
-🧠 Desafios Técnicos e AprendizadosDurante o desenvolvimento do NaVia, diversos conceitos avançados de engenharia de software foram aplicados:Integração Front-End & Back-End: Consumo eficiente da Web API ASP.NET Core pelo React, tratando estados de requisição, carregamento (loading) e gestão de erros de forma amigável para o usuário.Modelagem de Banco de Dados Relacional: Construção de esquemas eficientes para relacionar veículos, categorias e agendamentos de locação, garantindo integridade referencial através do EF Core.Padrões de Projeto e Arquitetura: Organização da API seguindo princípios do REST, separação clara de responsabilidades (Controllers, Services, Repositories) e DTOs para tráfego seguro de dados.UI/UX Moderna com Tailwind CSS: Criação de componentes visualmente atraentes e totalmente responsivos sem poluição de CSS global.👨‍💻 Autor[Vinícius Costa
-](https://github.com/Viniciusacostaa)
+🧠 Desafios Técnicos e AprendizadosDurante o desenvolvimento do NaVia, diversos conceitos avançados de engenharia de software foram aplicados:Integração Front-End & Back-End: Consumo eficiente da Web API ASP.NET Core pelo React, tratando estados de requisição, carregamento (loading) e gestão de erros de forma amigável para o usuário.Modelagem de Banco de Dados Relacional: Construção de esquemas eficientes para relacionar veículos, categorias e agendamentos de locação, garantindo integridade referencial através do EF Core.Padrões de Projeto e Arquitetura: Organização da API seguindo princípios do REST, separação clara de responsabilidades (Controllers, Services, Repositories) e DTOs para tráfego seguro de dados.UI/UX Moderna com Tailwind CSS: Criação de componentes visualmente atraentes e totalmente responsivos sem poluição de CSS global.
 
-Desenvolvido por Vinícius Costa. Entre em contato ou acompanhe meus outros projetos:
+
+👨‍💻 Desenvolvido por Vinícius Costa. Entre em contato ou acompanhe meus outros projetos:
 
 🐙 GitHub: @Viniciusacostaa
 
