@@ -7,6 +7,7 @@ import Header from "../components/Header/header"
 import "./dash.css"
 import { IconAlerta, IconCadeado, IconCarro, IconChave, IconCheck, IconDinheiro, IconEscudo, IconFechar, IconGrafico, IconUsuario, IconUsuarios } from "../components/Icons/icons"
 import { formatarPreco } from "../_lib/formatar"
+import { apiFetch } from "../_lib/api"
 
 interface Carro {
     id: number
@@ -118,9 +119,9 @@ export default function Dashboard() {
         setCarregando(true)
         try {
             const [respCarros, respUsuarios, respStats] = await Promise.all([
-                fetch("http://localhost:5277/api/Carros"),
-                fetch("http://localhost:5277/api/Usuarios"),
-                fetch("http://localhost:5277/api/Usuarios/stats")
+                apiFetch("/api/Carros"),
+                apiFetch("/api/Usuarios"),
+                apiFetch("/api/Usuarios/stats")
             ])
 
             if (respCarros.ok) {
@@ -154,7 +155,7 @@ export default function Dashboard() {
     async function alternarDisponibilidade(carro: Carro) {
         const novoStatus = !carro.disponivel
         try {
-            const resposta = await fetch(`http://localhost:5277/api/Carros/${carro.id}`, {
+            const resposta = await apiFetch(`/api/Carros/${carro.id}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -226,7 +227,7 @@ export default function Dashboard() {
         try {
             if (carroEditando) {
                 // Atualização (PUT)
-                const resposta = await fetch(`http://localhost:5277/api/Carros/${carroEditando.id}`, {
+                const resposta = await apiFetch(`/api/Carros/${carroEditando.id}`, {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
@@ -245,7 +246,7 @@ export default function Dashboard() {
                 }
             } else {
                 // Criação (POST)
-                const resposta = await fetch("http://localhost:5277/api/Carros", {
+                const resposta = await apiFetch("/api/Carros", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(formData)
@@ -275,7 +276,7 @@ export default function Dashboard() {
         setSalvando(true)
 
         try {
-            const resposta = await fetch(`http://localhost:5277/api/Carros/${carroExcluindo.id}`, {
+            const resposta = await apiFetch(`/api/Carros/${carroExcluindo.id}`, {
                 method: "DELETE"
             })
 

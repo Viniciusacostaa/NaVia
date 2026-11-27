@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import Header from "../components/Header/header"
 import "./login.css"
+import { apiFetch } from "../_lib/api"
 
 export default function Login() {
     const [login, setLogin] = useState("")
@@ -19,7 +20,7 @@ export default function Login() {
         setCarregando(true)
 
         try {
-            const resposta = await fetch("http://localhost:5277/api/Usuarios/login", {
+            const resposta = await apiFetch("/api/Usuarios/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

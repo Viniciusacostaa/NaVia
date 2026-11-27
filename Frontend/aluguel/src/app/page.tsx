@@ -6,6 +6,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState, useMemo } from "react"
 import { formatarPreco } from "./_lib/formatar"
+import { apiFetch } from "./_lib/api"
 
 interface Carro {
   id: number
@@ -104,13 +105,7 @@ export default function Home() {
   useEffect(() => {
     async function carregarCarros() {
       try {
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5277"
-
-        const resposta = await fetch(`${baseUrl}/api/Carros`, {
-          headers: {
-            "ngrok-skip-browser-warning": "true",
-          },
-        })
+        const resposta = await apiFetch("/api/Carros")
 
         if (resposta.ok) {
           const dados = await resposta.json()

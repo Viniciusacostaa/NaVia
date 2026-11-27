@@ -6,6 +6,7 @@ import Link from "next/link"
 import Header from "../components/Header/header"
 import "./cadastro.css"
 import { IconAlerta, IconCheck } from "../components/Icons/icons"
+import { apiFetch } from "../_lib/api"
 
 export default function Cadastro() {
     const [nome, setNome] = useState("")
@@ -31,7 +32,7 @@ export default function Cadastro() {
                 tipo: "Cliente"
             }
 
-            const resposta = await fetch("http://localhost:5277/api/Usuarios", {
+            const resposta = await apiFetch("/api/Usuarios", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
