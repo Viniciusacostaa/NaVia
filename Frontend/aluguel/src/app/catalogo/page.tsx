@@ -3,6 +3,8 @@
 import "./catalogo.css"
 import Header from "@/app/components/Header/header"
 import { useEffect, useState, useMemo } from "react"
+import { IconCarro } from "../components/Icons/icons"
+import { formatarPreco } from "../_lib/formatar"
 
 interface Carro {
     id: number
@@ -282,7 +284,7 @@ export default function Catalogo() {
                                             }}
                                         />
                                     ) : (
-                                        <div className="cardCarro-placeholder">🚗</div>
+                                        <div className="cardCarro-placeholder"><IconCarro /></div>
                                     )}
                                     <span
                                         className={`badge-disponivel ${carro.disponivel ? "badge-sim" : "badge-nao"}`}
@@ -313,7 +315,7 @@ export default function Catalogo() {
 
                                     <div className="cardCarro-rodape">
                                         <p className="precoVeiculo">
-                                            R$ {carro.precoDiaria.toFixed(2)}
+                                            {formatarPreco(carro.precoDiaria)}
                                             <span className="precoUnidade">/dia</span>
                                         </p>
                                         <button

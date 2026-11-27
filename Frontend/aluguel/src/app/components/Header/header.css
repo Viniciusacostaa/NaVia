@@ -1,29 +1,12 @@
-:root {
-  --bg-primary: #24598c;
-  --bg-secondary: #294259;
-  --bg-terty: #a0caf2;
-  --bg-quart: #112940;
-  --bg-quint: #3b92e3;
-  --bg-sext: #3078ba;
-  --border: #112940;
-  --text-color: #dbeeff;
-  --text-secondary: #bddfff;
-
-  --analog: #247b8c;
-  --ana-one: #24398c;
-  --ana-two: #248c7c;
-  --ana-three: #31248c;
-}
-
 /* ---------- Header ---------- */
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
   width: 100%;
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid rgba(219, 238, 255, 0.08);
-  box-shadow: 0 1px 12px rgba(17, 41, 64, 0.25);
+  background-color: rgba(10, 20, 36, 0.82);
+  border-bottom: 1px solid rgba(160, 202, 242, 0.08);
+  box-shadow: 0 1px 12px rgba(5, 12, 24, 0.25);
   backdrop-filter: blur(8px);
 }
 
@@ -87,7 +70,7 @@
   width: 0;
   height: 2px;
   border-radius: 2px;
-  background-color: var(--bg-terty);
+  background-color: var(--accent-cyan);
   transition: width 0.25s ease;
 }
 
@@ -109,7 +92,7 @@
 
 /* ---------- Auth Links & Badges ---------- */
 .nav-link-login {
-  background: var(--bg-quint);
+  background: var(--accent-gradient);
   color: #ffffff;
   padding: 0.45rem 1.1rem;
   border-radius: 0.5rem;
@@ -117,11 +100,11 @@
   font-weight: 600;
   text-decoration: none;
   transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgba(59, 146, 227, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 210, 255, 0.3);
 }
 
 .nav-link-login:hover {
-  background: #4fa8f7;
+  background: var(--accent-gradient-hover);
   transform: translateY(-1px);
 }
 
@@ -135,9 +118,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(59, 146, 227, 0.2);
+  background: rgba(0, 210, 255, 0.2);
   border: 1px solid rgba(160, 202, 242, 0.3);
-  color: #93c5fd;
+  color: var(--accent-cyan);
   padding: 0.4rem 0.85rem;
   border-radius: 0.5rem;
   font-size: 0.85rem;
@@ -148,7 +131,7 @@
 
 .nav-link-dashboard:hover,
 .nav-link-dashboard-ativo {
-  background: var(--bg-quint);
+  background: var(--accent-gradient);
   color: #ffffff;
   border-color: transparent;
 }
@@ -157,7 +140,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #38bdf8;
+  background-color: var(--accent-cyan);
 }
 
 .usuario-badge-header {
@@ -255,7 +238,7 @@
   font-weight: 500;
   color: var(--text-secondary);
   text-decoration: none;
-  border-top: 1px solid rgba(219, 238, 255, 0.06);
+  border-top: 1px solid rgba(160, 202, 242, 0.06);
   transition: background-color 0.2s ease, color 0.2s ease;
   display: block;
   text-align: left;
@@ -267,19 +250,19 @@
 }
 
 .nav-link-mobile-admin {
-  color: #93c5fd;
+  color: var(--accent-cyan);
   font-weight: 600;
 }
 
 .nav-link-mobile-login {
-  color: var(--bg-terty);
+  color: var(--accent-cyan);
   font-weight: 600;
 }
 
 .btn-mobile-sair {
   background: transparent;
   border: none;
-  border-top: 1px solid rgba(219, 238, 255, 0.06);
+  border-top: 1px solid rgba(160, 202, 242, 0.06);
   color: #f87171;
   font-size: 0.95rem;
   cursor: pointer;

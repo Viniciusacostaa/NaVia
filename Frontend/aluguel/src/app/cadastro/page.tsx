@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import Header from "../components/Header/header"
 import "./cadastro.css"
+import { IconAlerta, IconCheck } from "../components/Icons/icons"
 
 export default function Cadastro() {
     const [nome, setNome] = useState("")
@@ -69,13 +70,13 @@ export default function Cadastro() {
 
                     {sucesso && (
                         <div className="alerta-sucesso" role="alert">
-                            <span>✅ Conta criada com sucesso! Redirecionando para o login...</span>
+                            <span className="com-icone"><IconCheck /> Conta criada com sucesso! Redirecionando para o login...</span>
                         </div>
                     )}
 
                     {erro && (
                         <div className="alerta-erro" role="alert">
-                            <span>⚠️ {erro}</span>
+                            <span className="com-icone"><IconAlerta /> {erro}</span>
                         </div>
                     )}
 

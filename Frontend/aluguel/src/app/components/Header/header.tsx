@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
 import "./header.css"
+import { IconEscudo } from "../Icons/icons"
 
 interface UsuarioLogado {
     id: number
@@ -166,7 +167,7 @@ export default function Header() {
                                 onClick={() => setMenuAberto(false)}
                                 className="nav-link-mobile nav-link-mobile-admin"
                             >
-                                🛡️ Dashboard Administrativo
+                                <span className="com-icone"><IconEscudo /> Dashboard Administrativo</span>
                             </Link>
                         )}
                         <button

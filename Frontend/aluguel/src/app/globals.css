@@ -1,10 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --font-sans: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-display), 'Syne', system-ui, sans-serif;
-  --font-mono: var(--font-mono), 'JetBrains Mono', monospace;
-
   --bg-primary: #0a1424;
   --bg-secondary: #132438;
   --bg-terty: #a0caf2;
@@ -14,12 +10,14 @@
   --accent-cyan: #00d2ff;
   --accent-blue: #3b82f6;
   --accent-glow: rgba(0, 210, 255, 0.25);
+  --accent-gradient: linear-gradient(135deg, #00d2ff 0%, #0077ff 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #33dbff 0%, #1a88ff 100%);
   
   --border: rgba(160, 202, 242, 0.15);
   --border-hover: rgba(0, 210, 255, 0.45);
   --text-color: #f0f7ff;
   --text-secondary: #94b8db;
-  --text-muted: #627d98;
+  --text-muted: #8aa4bf;
 
   --card-bg: rgba(19, 36, 56, 0.75);
   --card-border: rgba(160, 202, 242, 0.14);
@@ -107,8 +105,12 @@ h1, h2, h3, .marca-logo, .font-display {
   line-height: 1.15;
   margin-bottom: 1rem;
   letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #ffffff 40%, var(--accent-cyan) 100%);
+}
+
+.titulo-destaque {
+  background: linear-gradient(135deg, #00d2ff 0%, #3b82f6 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -281,16 +283,37 @@ h1, h2, h3, .marca-logo, .font-display {
   z-index: 2;
 }
 
-.badge-disponivel {
+.badge-status-float {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.badge-status-float::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.badge-status-sim {
   background: rgba(16, 185, 129, 0.2);
   color: #34d399;
   border: 1px solid rgba(16, 185, 129, 0.4);
 }
 
-.badge-indisponivel {
+.badge-status-nao {
   background: rgba(239, 68, 68, 0.2);
   color: #f87171;
   border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.badge-status-nao::before {
+  background-color: transparent;
+  border: 1.5px solid currentColor;
+  box-shadow: none;
 }
 
 .card-corpo {
@@ -406,9 +429,9 @@ h1, h2, h3, .marca-logo, .font-display {
 
 .beneficios-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: 1fr;
   gap: 2rem;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 }
 
 .beneficio-card {
@@ -440,6 +463,59 @@ h1, h2, h3, .marca-logo, .font-display {
   color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.5;
+}
+
+/* ---------- Cabeçalho dos benefícios ---------- */
+.beneficios-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.beneficios-header .section-title {
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Filtros rápidos da home ---------- */
+.filtros-home {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.filtro-pill {
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(160, 202, 242, 0.2);
+  background: rgba(19, 36, 56, 0.6);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filtro-pill:hover {
+  color: var(--text-color);
+  border-color: var(--border-hover);
+}
+
+.filtro-pill:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.filtro-pill-ativo,
+.filtro-pill-ativo:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 210, 255, 0.15);
+  color: var(--accent-cyan);
+}
+
+.spec-separador {
+  color: rgba(160, 202, 242, 0.3);
 }
 
 /* ---------- Skeleton (loading) ---------- */
@@ -507,4 +583,26 @@ h1, h2, h3, .marca-logo, .font-display {
   .corpo {
     padding: 3.5rem 2.5rem 6rem;
   }
+
+  .beneficios-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .beneficios-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+/* ---------- Ícones ---------- */
+.icone {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.15em;
+}
+
+.com-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }

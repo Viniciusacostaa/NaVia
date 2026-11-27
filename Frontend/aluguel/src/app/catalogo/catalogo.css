@@ -60,8 +60,8 @@
 
 .catalogo-busca-input:focus {
     outline: none;
-    border-color: var(--bg-quint);
-    box-shadow: 0 0 0 3px rgba(59, 146, 227, 0.2);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.2);
 }
 
 .catalogo-pills {
@@ -84,15 +84,15 @@
 
 .pill-categoria:hover {
     color: var(--text-color);
-    border-color: var(--bg-quint);
+    border-color: var(--accent-cyan);
 }
 
 .pill-ativa {
-    background: var(--bg-quint);
-    color: #ffffff;
-    border-color: transparent;
+    background: rgba(0, 210, 255, 0.15);
+    color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(59, 146, 227, 0.35);
+    box-shadow: 0 2px 8px rgba(0, 210, 255, 0.35);
 }
 
 .catalogo-vazio {
@@ -119,13 +119,13 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 16px rgba(17, 41, 64, 0.25);
+    box-shadow: 0 4px 16px rgba(5, 12, 24, 0.25);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .cardCarro:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(17, 41, 64, 0.4);
+    box-shadow: 0 12px 28px rgba(5, 12, 24, 0.4);
     border-color: rgba(160, 202, 242, 0.35);
 }
 
@@ -178,9 +178,9 @@
 }
 
 .badge-cat-tag {
-    background: rgba(59, 146, 227, 0.15);
+    background: rgba(0, 210, 255, 0.15);
     border: 1px solid rgba(160, 202, 242, 0.25);
-    color: #93c5fd;
+    color: var(--accent-cyan);
     font-size: 0.75rem;
     font-weight: 600;
     padding: 0.2rem 0.5rem;
@@ -198,6 +198,17 @@
     padding: 0.25rem 0.65rem;
     border-radius: 9999px;
     backdrop-filter: blur(8px);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.badge-disponivel::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
 }
 
 .badge-sim {
@@ -242,7 +253,7 @@
 }
 
 .precoVeiculo {
-    color: var(--bg-terty);
+    color: var(--accent-cyan);
     font-size: 1.3rem;
     font-weight: 700;
 }
@@ -255,7 +266,7 @@
 }
 
 .btn-alugar {
-    background: linear-gradient(135deg, var(--bg-quint) 0%, var(--bg-sext) 100%);
+    background: var(--accent-gradient);
     border: none;
     color: #ffffff;
     padding: 0.5rem 1rem;
@@ -268,7 +279,7 @@
 
 .btn-alugar:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(59, 146, 227, 0.4);
+    box-shadow: 0 4px 10px rgba(0, 210, 255, 0.4);
 }
 
 .btn-alugar:disabled {
@@ -299,3 +310,4 @@
         background-position: -200% 0;
     }
 }
+.cardCarro-placeholder { color: var(--text-muted); display: flex; }

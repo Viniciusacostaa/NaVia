@@ -5,6 +5,7 @@ import Header from "./components/Header/header"
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState, useMemo } from "react"
+import { formatarPreco } from "./_lib/formatar"
 
 interface Carro {
   id: number
@@ -151,7 +152,8 @@ export default function Home() {
             Frota 2024 & 2025 Pronta para Locação
           </div>
           <h1 className="titulo-home">
-            A liberdade de dirigir o carro dos seus sonhos.
+            A liberdade de dirigir o carro{" "}
+            <span className="titulo-destaque">dos seus sonhos.</span>
           </h1>
           <p className="subtitulo-home">
             Descubra a experiência definitiva de locação. Veículos revisados, tecnologia de ponta, 
@@ -186,23 +188,14 @@ export default function Home() {
         </div>
 
         {/* Filtros rápidos */}
-        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "2rem" }}>
+        <div className="filtros-home">
           {categorias.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setCategoriaFiltro(cat)}
-              style={{
-                padding: "0.45rem 1rem",
-                borderRadius: "9999px",
-                border: categoriaFiltro === cat ? "1px solid #00d2ff" : "1px solid rgba(160, 202, 242, 0.2)",
-                background: categoriaFiltro === cat ? "rgba(0, 210, 255, 0.15)" : "rgba(19, 36, 56, 0.6)",
-                color: categoriaFiltro === cat ? "#00d2ff" : "#94b8db",
-                fontSize: "0.85rem",
-                fontWeight: 600,
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-              }}
+              className={`filtro-pill ${categoriaFiltro === cat ? "filtro-pill-ativo" : ""}`}
+              aria-pressed={categoriaFiltro === cat}
             >
               {cat}
             </button>
@@ -235,10 +228,10 @@ export default function Home() {
                   <span className="badge-cat-float">{carro.categoria}</span>
                   <span
                     className={`badge-status-float ${
-                      carro.disponivel ? "badge-disponivel" : "badge-indisponivel"
+                      carro.disponivel ? "badge-status-sim" : "badge-status-nao"
                     }`}
                   >
-                    {carro.disponivel ? "● Disponível" : "○ Indisponível"}
+                    {carro.disponivel ? "Disponível" : "Indisponível"}
                   </span>
 
                   <Image
@@ -269,7 +262,7 @@ export default function Home() {
                       </svg>
                       <span>{carro.ano}</span>
                     </div>
-                    <span style={{ color: "rgba(160, 202, 242, 0.3)" }}>•</span>
+                    <span className="spec-separador" aria-hidden="true">•</span>
                     <div className="spec-mini-item">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <circle cx="12" cy="12" r="10"/>
@@ -283,7 +276,7 @@ export default function Home() {
                     <div className="preco-box">
                       <span className="preco-label">Diária a partir de</span>
                       <span className="preco-valor">
-                        R$ {Number(carro.precoDiaria).toFixed(2)}
+                        {formatarPreco(carro.precoDiaria)}
                         <span className="preco-unidade">/dia</span>
                       </span>
                     </div>
@@ -303,11 +296,11 @@ export default function Home() {
 
         {/* Vantagens NaVia */}
         <section className="secao-beneficios">
-          <div style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto" }}>
-            <h2 style={{ fontSize: "1.75rem", fontWeight: 700, color: "#ffffff", marginBottom: "0.5rem" }}>
+          <div className="beneficios-header">
+            <h2 className="section-title">
               Por que escolher a NaVia?
             </h2>
-            <p style={{ color: "#94b8db", fontSize: "0.95rem" }}>
+            <p className="section-subtitle">
               Qualidade comprovada, transparência total e a melhor experiência para sua viagem.
             </p>
           </div>

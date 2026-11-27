@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Header from "../components/Header/header"
 import "./dash.css"
+import { IconAlerta, IconCadeado, IconCarro, IconChave, IconCheck, IconDinheiro, IconEscudo, IconFechar, IconGrafico, IconUsuario, IconUsuarios } from "../components/Icons/icons"
+import { formatarPreco } from "../_lib/formatar"
 
 interface Carro {
     id: number
@@ -327,7 +329,7 @@ export default function Dashboard() {
                 <Header />
                 <div className="dash-bloqueado">
                     <div className="bloqueado-card">
-                        <div className="bloqueado-icone">🔒</div>
+                        <div className="bloqueado-icone"><IconCadeado /></div>
                         <h2>Acesso Restrito</h2>
                         <p>Esta página é exclusiva para administradores da NaVia.</p>
                         <p className="redirecionando-texto">Redirecionando para a página de acesso...</p>
@@ -400,7 +402,7 @@ export default function Dashboard() {
                 <section className="grid-kpis">
                     <div className="card-kpi">
                         <div className="kpi-icone-wrapper kpi-azul">
-                            🚗
+                            <IconCarro />
                         </div>
                         <div className="kpi-info">
                             <span className="kpi-label">Frota Total</span>
@@ -413,7 +415,7 @@ export default function Dashboard() {
 
                     <div className="card-kpi">
                         <div className="kpi-icone-wrapper kpi-verde">
-                            🟢
+                            <IconCheck />
                         </div>
                         <div className="kpi-info">
                             <span className="kpi-label">Disponíveis</span>
@@ -430,7 +432,7 @@ export default function Dashboard() {
 
                     <div className="card-kpi">
                         <div className="kpi-icone-wrapper kpi-amarelo">
-                            🔴
+                            <IconChave />
                         </div>
                         <div className="kpi-info">
                             <span className="kpi-label">Em Locação / Indisp.</span>
@@ -443,7 +445,7 @@ export default function Dashboard() {
 
                     <div className="card-kpi">
                         <div className="kpi-icone-wrapper kpi-roxo">
-                            👥
+                            <IconUsuarios />
                         </div>
                         <div className="kpi-info">
                             <span className="kpi-label">Usuários Cadastrados</span>
@@ -456,12 +458,12 @@ export default function Dashboard() {
 
                     <div className="card-kpi">
                         <div className="kpi-icone-wrapper kpi-ciano">
-                            💵
+                            <IconDinheiro />
                         </div>
                         <div className="kpi-info">
                             <span className="kpi-label">Diária Média</span>
                             <strong className="kpi-valor">
-                                R$ {stats ? stats.precoMedioDiaria.toFixed(2) : "0.00"}
+                                {formatarPreco(stats ? stats.precoMedioDiaria : 0)}
                             </strong>
                             <span className="kpi-subinfo">Média de valor da diária</span>
                         </div>
@@ -474,19 +476,19 @@ export default function Dashboard() {
                         className={`aba-item ${abaAtiva === "frota" ? "aba-ativa" : ""}`}
                         onClick={() => setAbaAtiva("frota")}
                     >
-                        🚘 Frota de Veículos ({carros.length})
+                        <span className="com-icone"><IconCarro /> Frota de Veículos ({carros.length})</span>
                     </button>
                     <button
                         className={`aba-item ${abaAtiva === "usuarios" ? "aba-ativa" : ""}`}
                         onClick={() => setAbaAtiva("usuarios")}
                     >
-                        👥 Usuários Cadastrados ({usuarios.length})
+                        <span className="com-icone"><IconUsuarios /> Usuários Cadastrados ({usuarios.length})</span>
                     </button>
                     <button
                         className={`aba-item ${abaAtiva === "metricas" ? "aba-ativa" : ""}`}
                         onClick={() => setAbaAtiva("metricas")}
                     >
-                        📊 Distribuição por Categoria
+                        <span className="com-icone"><IconGrafico /> Distribuição por Categoria</span>
                     </button>
                 </div>
 
@@ -574,7 +576,7 @@ export default function Dashboard() {
                                                                 }}
                                                             />
                                                         ) : (
-                                                            <div className="foto-placeholder">🚗</div>
+                                                            <div className="foto-placeholder"><IconCarro /></div>
                                                         )}
                                                     </div>
                                                     <div>
@@ -596,7 +598,7 @@ export default function Dashboard() {
                                                 </td>
 
                                                 <td>
-                                                    <strong className="preco-tabela">R$ {carro.precoDiaria.toFixed(2)}</strong>
+                                                    <strong className="preco-tabela">{formatarPreco(carro.precoDiaria)}</strong>
                                                 </td>
 
                                                 <td>
@@ -672,7 +674,7 @@ export default function Dashboard() {
                                             <td>{u.telefone || "Não informado"}</td>
                                             <td>
                                                 <span className={`badge-usuario ${u.tipo === "Admin" ? "badge-tipo-admin" : "badge-tipo-cliente"}`}>
-                                                    {u.tipo === "Admin" ? "🛡️ Administrador" : "👤 Cliente"}
+                                                    <span className="com-icone">{u.tipo === "Admin" ? <><IconEscudo /> Administrador</> : <><IconUsuario /> Cliente</>}</span>
                                                 </span>
                                             </td>
                                         </tr>
@@ -723,8 +725,9 @@ export default function Dashboard() {
                                 type="button"
                                 onClick={() => setModalAberto(false)}
                                 className="btn-fechar-modal"
+                                aria-label="Fechar"
                             >
-                                ✕
+                                <IconFechar />
                             </button>
                         </div>
 
@@ -860,7 +863,7 @@ export default function Dashboard() {
             {carroExcluindo && (
                 <div className="modal-overlay" onClick={() => setCarroExcluindo(null)}>
                     <div className="modal-conteudo modal-confirmacao" onClick={(e) => e.stopPropagation()}>
-                        <div className="icone-aviso-exclusao">⚠️</div>
+                        <div className="icone-aviso-exclusao"><IconAlerta /></div>
                         <h2>Confirmar Exclusão</h2>
                         <p>
                             Tem certeza que deseja excluir o veículo <strong>{carroExcluindo.marca} {carroExcluindo.modelo}</strong> da frota?

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import Footer from "./components/Footer/footer";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -38,7 +39,10 @@ export default function RootLayout({
       lang="pt-br"
       className={`${plusJakarta.variable} ${syne.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

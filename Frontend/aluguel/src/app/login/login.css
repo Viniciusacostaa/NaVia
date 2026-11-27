@@ -17,12 +17,12 @@
 .bloco-login {
     width: 100%;
     max-width: 440px;
-    background: rgba(41, 66, 89, 0.95);
+    background: rgba(19, 36, 56, 0.85);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(160, 202, 242, 0.2);
     border-radius: 1.25rem;
     padding: 2.5rem;
-    box-shadow: 0 16px 40px rgba(17, 41, 64, 0.4);
+    box-shadow: 0 16px 40px rgba(5, 12, 24, 0.4);
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -52,7 +52,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(59, 146, 227, 0.15);
+    background: rgba(0, 210, 255, 0.15);
     border: 1px solid rgba(160, 202, 242, 0.3);
     color: var(--text-secondary);
     font-size: 0.75rem;
@@ -128,15 +128,15 @@
 
 .loginInput:focus, .senhaInput:focus {
     outline: none;
-    border-color: var(--bg-quint);
-    box-shadow: 0 0 0 3px rgba(59, 146, 227, 0.25);
-    background-color: rgba(17, 41, 64, 0.9);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.25);
+    background-color: rgba(5, 12, 24, 0.9);
 }
 
 .botao-login {
     width: 100%;
     color: #ffffff;
-    background: linear-gradient(135deg, var(--bg-quint) 0%, var(--bg-sext) 100%);
+    background: var(--accent-gradient);
     border: none;
     border-radius: 0.6rem;
     padding: 0.85rem;
@@ -145,7 +145,7 @@
     cursor: pointer;
     margin-top: 0.25rem;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 12px rgba(59, 146, 227, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 210, 255, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -153,8 +153,8 @@
 
 .botao-login:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(59, 146, 227, 0.45);
-    background: linear-gradient(135deg, #4da4f7 0%, var(--bg-quint) 100%);
+    box-shadow: 0 6px 18px rgba(0, 210, 255, 0.45);
+    background: var(--accent-gradient-hover);
 }
 
 .botao-login:disabled {
@@ -179,7 +179,7 @@
 }
 
 .link-destaque {
-    color: var(--bg-terty);
+    color: var(--accent-cyan);
     font-weight: 600;
     text-decoration: underline;
 }
