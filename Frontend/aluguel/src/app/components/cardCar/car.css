@@ -1,0 +1,304 @@
+.vcard {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  perspective: 1200px;
+  color: var(--fg);
+}
+
+.vcard-tilt {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition:
+    transform 700ms var(--ease-out),
+    border-color 400ms ease,
+    box-shadow 600ms var(--ease-out);
+}
+
+/* luz que acompanha o ponteiro */
+.vcard-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.09), transparent 45%);
+  transition: opacity 400ms ease;
+}
+
+.vcard:hover .vcard-tilt,
+.vcard:focus-within .vcard-tilt {
+  border-color: color-mix(in srgb, var(--signal) 70%, transparent);
+  box-shadow:
+    0 30px 80px -30px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(239, 35, 60, 0.12),
+    0 0 40px -10px rgba(239, 35, 60, 0.25);
+}
+
+.vcard:hover .vcard-tilt::after {
+  opacity: 1;
+}
+
+.vcard-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.vcard-media .stage {
+  position: absolute;
+  inset: 0;
+}
+
+.vcard-index {
+  position: absolute;
+  right: 1rem;
+  top: 0.9rem;
+  z-index: 2;
+  color: var(--fg-3);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+.vcard-compare {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 300ms ease,
+    transform 400ms var(--ease-out);
+}
+
+.vcard:hover .vcard-compare,
+.vcard:focus-within .vcard-compare,
+.vcard-compare:has([aria-pressed="true"]) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .vcard-compare {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.vcard-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+}
+
+.vcard-model {
+  margin: 0.55rem 0 0;
+  font-stretch: 115%;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* o link cobre todo o cartão */
+.vcard-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.vcard-link:focus-visible {
+  outline: none;
+}
+
+.vcard:has(.vcard-link:focus-visible) .vcard-tilt {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.vcard-subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--fg-3);
+  font-size: 0.78rem;
+}
+
+.vcard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: auto 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.vcard-stat {
+  padding-top: 0.9rem;
+}
+
+.vcard-stat + .vcard-stat {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+}
+
+.vcard-stat dt {
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.vcard-stat dd {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin: 0.45rem 0 0;
+}
+
+.vcard-stat-value {
+  font-stretch: 110%;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vcard-stat-unit {
+  color: var(--fg-3);
+  font-size: 0.65rem;
+}
+
+.vcard-cta {
+  display: inline-flex;
+  gap: 0.5rem;
+  color: var(--fg-3);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 300ms ease;
+}
+
+.vcard-cta span {
+  transition: transform 400ms var(--ease-out);
+}
+
+.vcard:hover .vcard-cta {
+  color: var(--fg);
+}
+
+.vcard:hover .vcard-cta span {
+  transform: translateX(5px);
+}
+
+/* Versão em linha */
+.vcard--row .vcard-tilt {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) 1.6fr;
+}
+
+.vcard--row .vcard-media {
+  aspect-ratio: auto;
+  min-height: 170px;
+}
+
+.vcard--row .vcard-body {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 1.1fr) auto;
+  align-items: center;
+}
+
+.vcard--row .vcard-stats {
+  margin: 0;
+  border-top: 0;
+}
+
+.vcard--row .vcard-stat {
+  padding-top: 0;
+}
+
+@media (max-width: 900px) {
+  .vcard--row .vcard-tilt {
+    grid-template-columns: 1fr;
+  }
+
+  .vcard--row .vcard-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .vcard--row .vcard-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Botão de comparação (compartilhado) */
+.compare-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2rem;
+  padding: 0 0.8rem 0 0.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(6, 7, 9, 0.6);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    background 250ms ease,
+    border-color 250ms ease;
+}
+
+.compare-toggle.is-compact {
+  padding: 0 0.4rem;
+}
+
+.compare-toggle:hover {
+  border-color: var(--fg);
+}
+
+.compare-toggle-box {
+  display: grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: transparent;
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    transform 400ms var(--ease-out);
+}
+
+.compare-toggle[aria-pressed="true"] {
+  border-color: var(--signal);
+}
+
+.compare-toggle[aria-pressed="true"] .compare-toggle-box {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: #fff;
+  transform: rotate(360deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vcard-tilt {
+    transform: none;
+  }
+}

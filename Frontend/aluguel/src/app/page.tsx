@@ -1,351 +1,268 @@
-"use client"
+import Image from "next/image";
+import Link from "next/link";
+import HeroPhoto from "@/assets/imagens/911 GT3 (2027).jpg";
+import { brandName, brands, featuredVehicles, fmt, getVehicle, vehicles, vehiclesByBrand } from "@/data/catalog";
+import type { Vehicle } from "@/data/types";
+import Showcase from "./components/home/Showcase";
+import Leaderboard, { type Board } from "./components/home/Leaderboard";
+import Duel from "./components/home/Duel";
+import VehicleVisual from "./components/render/VehicleVisual";
+import CompareToggle from "./components/compare/CompareToggle";
+import "./components/home/home.css";
+import { RevealScan } from "./components/motion/MotionRuntime";
 
-import "./globals.css"
-import Header from "./components/Header/header"
-import Image from "next/image"
-import Link from "next/link"
-import { useEffect, useState, useMemo } from "react"
-import { formatarPreco } from "./_lib/formatar"
-import { apiFetch } from "./_lib/api"
+const showcaseSlugs = [
+  ...featuredVehicles().map((v) => v.slug),
+  "ferrari-sf90-stradale",
+  "mclaren-750s",
+  "lamborghini-revuelto",
+  "porsche-taycan-turbo-gt",
+  "mercedes-amg-one",
+];
 
-interface Carro {
-  id: number
-  marca: string
-  modelo: string
-  ano: number
-  cor: string
-  categoria: string
-  cambio: string
-  disponivel: boolean
-  precoDiaria: number
-  imgUrl: string
+function board(id: string, label: string, hint: string, sort: (a: Vehicle, b: Vehicle) => number, value: (v: Vehicle) => string, ratio: (v: Vehicle) => number): Board {
+  const rows = [...vehicles].sort(sort).slice(0, 6);
+  return {
+    id,
+    label,
+    hint,
+    rows: rows.map((v) => ({ slug: v.slug, brand: brandName(v.brand), model: v.model, value: value(v), ratio: ratio(v), paint: v.paint })),
+  };
 }
 
-// Fallback robusto para garantir carregamento instantâneo e estabilidade visual
-const FROTA_INICIAL: Carro[] = [
-  {
-    id: 1,
-    marca: "Honda",
-    modelo: "Civic Touring 1.5 Turbo",
-    ano: 2024,
-    cor: "Preto Cristal",
-    categoria: "Sedan",
-    cambio: "Automático",
-    disponivel: true,
-    precoDiaria: 220.0,
-    imgUrl: "/cars/civic.jpg",
-  },
-  {
-    id: 2,
-    marca: "Toyota",
-    modelo: "Corolla Altis Hybrid",
-    ano: 2024,
-    cor: "Prata Lunar",
-    categoria: "Sedan",
-    cambio: "Automático",
-    disponivel: true,
-    precoDiaria: 210.0,
-    imgUrl: "/cars/corolla.jpg",
-  },
-  {
-    id: 3,
-    marca: "Volkswagen",
-    modelo: "Golf GTI 2.0 TSI",
-    ano: 2023,
-    cor: "Vermelho Tornado",
-    categoria: "Hatchback",
-    cambio: "Automático",
-    disponivel: true,
-    precoDiaria: 280.0,
-    imgUrl: "/cars/golf.jpg",
-  },
-  {
-    id: 4,
-    marca: "Jeep",
-    modelo: "Compass Limited T270",
-    ano: 2024,
-    cor: "Cinza Granite",
-    categoria: "SUV",
-    cambio: "Automático",
-    disponivel: true,
-    precoDiaria: 260.0,
-    imgUrl: "/cars/compass.jpg",
-  },
-  {
-    id: 5,
-    marca: "BMW",
-    modelo: "320i M Sport 2.0",
-    ano: 2024,
-    cor: "Azul Portimão",
-    categoria: "Luxo",
-    cambio: "Automático",
-    disponivel: true,
-    precoDiaria: 450.0,
-    imgUrl: "/cars/bmw320i.jpg",
-  },
-  {
-    id: 6,
-    marca: "BYD",
-    modelo: "Seal AWD 530cv",
-    ano: 2024,
-    cor: "Azul Glacial",
-    categoria: "Elétrico",
-    cambio: "Automático",
-    disponivel: true,
-    precoDiaria: 340.0,
-    imgUrl: "/cars/bydseal.jpg",
-  },
-]
-
 export default function Home() {
-  const [carros, setCarros] = useState<Carro[]>(FROTA_INICIAL)
-  const [carregando, setCarregando] = useState(false)
-  const [categoriaFiltro, setCategoriaFiltro] = useState<string>("Todas")
+  const showcase = showcaseSlugs.map(getVehicle).filter((v): v is Vehicle => !!v);
+  const maxPower = Math.max(...vehicles.map((v) => v.performance.powerCv));
+  const maxTop = Math.max(...vehicles.map((v) => v.performance.topSpeed));
+  const minAccel = Math.min(...vehicles.map((v) => v.performance.zeroToHundred));
 
-  useEffect(() => {
-    async function carregarCarros() {
-      try {
-        const resposta = await apiFetch("/api/Carros")
+  const boards: Board[] = [
+    board("power", "Potência", "Potência máxima combinada, em cv", (a, b) => b.performance.powerCv - a.performance.powerCv, fmt.power, (v) => v.performance.powerCv / maxPower),
+    board("accel", "0–100 km/h", "Aceleração declarada pelo fabricante", (a, b) => a.performance.zeroToHundred - b.performance.zeroToHundred, fmt.accel, (v) => minAccel / v.performance.zeroToHundred),
+    board("top", "Velocidade máxima", "Velocidade final declarada", (a, b) => b.performance.topSpeed - a.performance.topSpeed, fmt.top, (v) => v.performance.topSpeed / maxTop),
+  ];
 
-        if (resposta.ok) {
-          const dados = await resposta.json()
-          if (Array.isArray(dados) && dados.length > 0) {
-            setCarros(dados)
-          }
-        }
-      } catch (erro) {
-        console.warn("Backend offline ou conectando. Utilizando catálogo pré-carregado.", erro)
-      } finally {
-        setCarregando(false)
-      }
-    }
-
-    carregarCarros()
-  }, [])
-
-  const categorias = useMemo(() => {
-    const list = ["Todas", "Sedan", "SUV", "Luxo", "Hatchback", "Elétrico", "Esportivo"]
-    return list
-  }, [])
-
-  const carrosExibidos = useMemo(() => {
-    if (categoriaFiltro === "Todas") {
-      return carros.slice(0, 6)
-    }
-    return carros.filter((c) => c.categoria?.toLowerCase() === categoriaFiltro.toLowerCase())
-  }, [carros, categoriaFiltro])
+  const ticker = vehicles.map((v) => `${v.model} — ${fmt.power(v)}`);
 
   return (
-    <div className="main-home">
-      <Header />
-
-      <main className="corpo">
-        {/* Hero Banner */}
-        <section className="hero-home">
-          <div className="hero-badge">
-            <span className="hero-dot" />
-            Frota 2024 & 2025 Pronta para Locação
-          </div>
-          <h1 className="titulo-home">
-            A liberdade de dirigir o carro{" "}
-            <span className="titulo-destaque">dos seus sonhos.</span>
-          </h1>
-          <p className="subtitulo-home">
-            Descubra a experiência definitiva de locação. Veículos revisados, tecnologia de ponta, 
-            reserva descomplicada e atendimento VIP em qualquer lugar.
-          </p>
-
-          <div className="hero-actions">
-            <Link href="/catalogo" className="btn-primary-hero">
-              Explorar Catálogo Completo
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </Link>
-            <Link href="/contato" className="btn-secondary-hero">
-              Falar com Especialista
-            </Link>
-          </div>
-        </section>
-
-        {/* Vitrine de Veículos em Destaque */}
-        <div className="section-header">
-          <div>
-            <h2 className="section-title">Modelos em Destaque</h2>
-            <p className="section-subtitle">Selecione seu modelo preferido e reserve hoje mesmo</p>
-          </div>
-          <Link href="/catalogo" className="link-ver-todos">
-            Ver todos ({carros.length})
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </Link>
+    <main className="home page-enter">
+      {/* ───── Hero ───── */}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-media" aria-hidden="true">
+          <Image src={HeroPhoto} alt="" fill priority sizes="100vw" placeholder="blur" className="hero-img" />
+          <div className="hero-shade" />
+          <div className="hero-sweep" />
         </div>
 
-        {/* Filtros rápidos */}
-        <div className="filtros-home">
-          {categorias.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategoriaFiltro(cat)}
-              className={`filtro-pill ${categoriaFiltro === cat ? "filtro-pill-ativo" : ""}`}
-              aria-pressed={categoriaFiltro === cat}
-            >
-              {cat}
-            </button>
+        <div className="hero-content shell">
+          <p className="eyebrow hero-eyebrow">
+            <span className="hero-dot" aria-hidden="true" /> Catálogo de alta performance · Edição 2026
+          </p>
+          <h1 id="hero-title" className="display hero-title">
+            <span className="line-mask" style={{ "--d": 0 } as React.CSSProperties}>
+              <span>Engineered</span>
+            </span>
+            <span className="line-mask" style={{ "--d": 1 } as React.CSSProperties}>
+              <span>
+                <em className="serif">for</em> <span className="apex">Apex</span>
+              </span>
+            </span>
+          </h1>
+          <div className="hero-foot">
+            <p className="lede hero-lede">
+              Fichas técnicas transformadas em experiência. Explore {vehicles.length} máquinas de {brands.length} marcas lendárias,
+              compare lado a lado e descubra a engenharia por trás de cada número.
+            </p>
+            <div className="hero-ctas">
+              <Link href="/catalogo" className="btn btn--signal">
+                Explorar catálogo <span className="arrow">→</span>
+              </Link>
+              <Link href="/comparar" className="btn">
+                Comparar
+              </Link>
+            </div>
+          </div>
+          <dl className="hero-stats">
+            <div>
+              <dt>Modelos</dt>
+              <dd>{vehicles.length}</dd>
+            </div>
+            <div>
+              <dt>Pico de potência</dt>
+              <dd>
+                {fmt.int(maxPower)}
+                <small>cv</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Melhor 0–100</dt>
+              <dd>
+                {fmt.dec(minAccel)}
+                <small>s</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Vel. máxima</dt>
+              <dd>
+                {maxTop}
+                <small>km/h</small>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <a href="#vitrine" className="hero-cue mono">
+          <span>Role</span>
+          <i aria-hidden="true" />
+        </a>
+      </section>
+
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {[0, 1].map((k) => (
+            <div key={k} className="ticker-group">
+              {ticker.map((t) => (
+                <span key={t}>
+                  {t} <b>✦</b>
+                </span>
+              ))}
+            </div>
           ))}
         </div>
+      </div>
 
-        {carregando && (
-          <div className="grid">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
-              <div key={n} className="bloco-skeleton" />
-            ))}
-          </div>
-        )}
-
-        {!carregando && carrosExibidos.length === 0 && (
-          <div className="grid-vazio">
-            <p>Nenhum veículo encontrado nesta categoria no momento.</p>
-          </div>
-        )}
-
-        {!carregando && carrosExibidos.length > 0 && (
-          <div className="grid">
-            {carrosExibidos.map((carro, idx) => (
-              <div
-                key={carro.id || idx}
-                className="carro-card-home"
-                style={{ animationDelay: `${idx * 0.08}s` }}
-              >
-                <div className="imagem-wrapper">
-                  <span className="badge-cat-float">{carro.categoria}</span>
-                  <span
-                    className={`badge-status-float ${
-                      carro.disponivel ? "badge-status-sim" : "badge-status-nao"
-                    }`}
-                  >
-                    {carro.disponivel ? "Disponível" : "Indisponível"}
-                  </span>
-
-                  <Image
-                    src={carro.imgUrl || "/cars/civic.jpg"}
-                    alt={`Foto do ${carro.marca} ${carro.modelo}`}
-                    fill
-                    className="imagem-veiculo"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
-                    unoptimized
-                  />
-                </div>
-
-                <div className="card-corpo">
-                  <div className="card-topo-info">
-                    <h3 className="marca-modelo-home">
-                      {carro.marca} {carro.modelo}
-                    </h3>
-                    <p className="cor-veiculo-home">{carro.cor}</p>
+      {/* ───── Vitrine horizontal ───── */}
+      <div id="vitrine">
+        <Showcase
+          eyebrow="A garagem · seleção"
+          title={
+            <>
+              Máquinas que <em className="serif">definem</em> categorias.
+            </>
+          }
+          count={showcase.length}
+        >
+          {showcase.map((v, i) => (
+            <article key={v.slug} className="panel" data-panel style={{ "--paint": v.paint } as React.CSSProperties}>
+              <div className="panel-visual" data-stage data-tilt="4">
+                <VehicleVisual vehicle={v} priority={i < 2} sizes="(min-width: 821px) 60vw, 90vw" className="panel-stage" />
+              </div>
+              <div className="panel-copy">
+                <span className="panel-num mono">{String(i + 1).padStart(2, "0")}</span>
+                <p className="eyebrow eyebrow--signal">
+                  {brandName(v.brand)} · {v.generation}
+                </p>
+                <h3 className="panel-model">{v.model}</h3>
+                <p className="panel-tagline serif">{v.tagline}</p>
+                <dl className="panel-stats">
+                  <div>
+                    <dt>Potência</dt>
+                    <dd>{fmt.power(v)}</dd>
                   </div>
-
-                  <div className="specs-mini">
-                    <div className="spec-mini-item">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                        <line x1="16" y1="2" x2="16" y2="6"/>
-                        <line x1="8" y1="2" x2="8" y2="6"/>
-                        <line x1="3" y1="10" x2="21" y2="10"/>
-                      </svg>
-                      <span>{carro.ano}</span>
-                    </div>
-                    <span className="spec-separador" aria-hidden="true">•</span>
-                    <div className="spec-mini-item">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M12 6v6l4 2"/>
-                      </svg>
-                      <span>{carro.cambio}</span>
-                    </div>
+                  <div>
+                    <dt>0–100</dt>
+                    <dd>{fmt.accel(v)}</dd>
                   </div>
-
-                  <div className="card-rodape-home">
-                    <div className="preco-box">
-                      <span className="preco-label">Diária a partir de</span>
-                      <span className="preco-valor">
-                        {formatarPreco(carro.precoDiaria)}
-                        <span className="preco-unidade">/dia</span>
-                      </span>
-                    </div>
-
-                    <Link href="/catalogo" className="btn-card-alugar">
-                      Alugar
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                      </svg>
-                    </Link>
+                  <div>
+                    <dt>Vel. máx.</dt>
+                    <dd>{fmt.top(v)}</dd>
                   </div>
+                </dl>
+                <div className="panel-actions">
+                  <Link href={`/veiculos/${v.slug}`} className="btn">
+                    Ver ficha <span className="arrow">→</span>
+                  </Link>
+                  <CompareToggle slug={v.slug} name={`${brandName(v.brand)} ${v.model}`} />
                 </div>
               </div>
-            ))}
-          </div>
-        )}
+            </article>
+          ))}
+          <article className="panel panel--end" data-panel>
+            <div className="panel-end">
+              <p className="eyebrow">E mais {vehicles.length - showcase.length} modelos</p>
+              <p className="panel-end-title display">
+                Todo o <em className="serif">catálogo</em>
+              </p>
+              <Link href="/catalogo" className="btn btn--signal">
+                Abrir catálogo <span className="arrow">→</span>
+              </Link>
+            </div>
+          </article>
+        </Showcase>
+      </div>
 
-        {/* Vantagens NaVia */}
-        <section className="secao-beneficios">
-          <div className="beneficios-header">
-            <h2 className="section-title">
-              Por que escolher a NaVia?
+      {/* ───── Marcas ───── */}
+      <section className="section shell" aria-labelledby="marcas-title">
+        <div className="section-head">
+          <div data-reveal>
+            <p className="eyebrow eyebrow--signal">Fabricantes</p>
+            <h2 id="marcas-title" className="section-title">
+              Seis casas, <em className="serif">uma obsessão.</em>
             </h2>
-            <p className="section-subtitle">
-              Qualidade comprovada, transparência total e a melhor experiência para sua viagem.
+          </div>
+          <Link href="/marcas" className="btn" data-reveal>
+            Todas as marcas <span className="arrow">→</span>
+          </Link>
+        </div>
+        <ul className="brand-grid">
+          {brands.map((b, i) => {
+            const list = vehiclesByBrand(b.id);
+            const top = list.reduce((m, v) => (v.performance.powerCv > m.performance.powerCv ? v : m), list[0]);
+            return (
+              <li key={b.id} data-reveal style={{ "--d": i, "--accent": b.accent } as React.CSSProperties}>
+                <Link href={`/marcas/${b.id}`} className="brand-tile" data-spot>
+                  <span className="brand-tile-count mono">{String(list.length).padStart(2, "0")} modelos</span>
+                  <span className="brand-tile-name">{b.name}</span>
+                  <span className="brand-tile-meta">
+                    {b.country} · {b.founded}
+                  </span>
+                  <span className="brand-tile-top mono">
+                    Topo: {top.model} · {fmt.power(top)}
+                  </span>
+                  <span className="brand-tile-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* ───── Ranking ───── */}
+      <section className="section section--ink" aria-labelledby="rank-title">
+        <div className="shell rank-layout">
+          <div data-reveal>
+            <p className="eyebrow eyebrow--signal">Recordes do catálogo</p>
+            <h2 id="rank-title" className="section-title">
+              Os números <em className="serif">não mentem.</em>
+            </h2>
+            <p className="lede">
+              Rankings calculados em tempo real a partir de todas as fichas do ApexSpecs. Cada novo modelo cadastrado
+              entra automaticamente na disputa.
             </p>
           </div>
-
-          <div className="beneficios-grid">
-            <div className="beneficio-card">
-              <div className="beneficio-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-              </div>
-              <h3 className="beneficio-titulo">Seguro Completo Incluso</h3>
-              <p className="beneficio-desc">Proteção contra colisão, terceiros e assistência 24 horas em todo o território nacional.</p>
-            </div>
-
-            <div className="beneficio-card">
-              <div className="beneficio-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                  <polyline points="22 4 12 14.01 9 11.01"/>
-                </svg>
-              </div>
-              <h3 className="beneficio-titulo">Reserva 100% Descomplicada</h3>
-              <p className="beneficio-desc">Processo digital sem burocracia. Aprovação imediata e retirada expressa em nossas unidades.</p>
-            </div>
-
-            <div className="beneficio-card">
-              <div className="beneficio-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="12" y1="8" x2="12" y2="12"/>
-                  <line x1="12" y1="16" x2="12.01" y2="16"/>
-                </svg>
-              </div>
-              <h3 className="beneficio-titulo">Suporte VIP 24 Horas</h3>
-              <p className="beneficio-desc">Nossa equipe de concierge e atendimento está sempre a postos para qualquer suporte na estrada.</p>
-            </div>
-
-            <div className="beneficio-card">
-              <div className="beneficio-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                </svg>
-              </div>
-              <h3 className="beneficio-titulo">Frota Nova e Revisada</h3>
-              <p className="beneficio-desc">Veículos com menos de 2 anos de uso, higienizados e rigorosamente inspecionados a cada entrega.</p>
-            </div>
+          <div data-reveal style={{ "--d": 2 } as React.CSSProperties}>
+            <Leaderboard boards={boards} />
           </div>
-        </section>
-      </main>
-    </div>
-  )
+        </div>
+      </section>
+
+      {/* ───── Duelo ───── */}
+      <section className="section shell" aria-labelledby="duel-title">
+        <div className="section-head" data-reveal>
+          <div>
+            <p className="eyebrow eyebrow--signal">Duelo</p>
+            <h2 id="duel-title" className="section-title">
+              Escolha dois. <em className="serif">Veja quem vence.</em>
+            </h2>
+          </div>
+        </div>
+        <div data-reveal style={{ "--d": 1 } as React.CSSProperties}>
+          <Duel />
+        </div>
+      </section>
+      <RevealScan />
+    </main>
+  );
 }

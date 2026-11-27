@@ -1,47 +1,65 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Instrument_Serif, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Footer from "./components/Footer/footer";
+import SiteHeader from "./components/hero/hero";
+import Footer from "./components/footer/Footer";
+import CommandPalette from "./components/search/CommandPalette";
+import CompareTray from "./components/compare/CompareTray";
+import MotionRuntime from "./components/motion/MotionRuntime";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-sans",
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const syne = Syne({
-  variable: "--font-display",
+const serif = Instrument_Serif({
+  weight: "400",
+  style: ["italic", "normal"],
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  variable: "--font-serif-accent",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "NaVia - Aluguel de Carros Premium",
-  description: "Encontre os melhores veículos executivos, esportivos e SUVs com a melhor experiência de locação.",
+  title: {
+    default: "ApexSpecs — Engineered for Apex",
+    template: "%s | ApexSpecs",
+  },
+  description:
+    "Catálogo premium de esportivos de alta performance: explore, compare e descubra a engenharia por trás de Porsche, BMW M, Mercedes-AMG, Ferrari, McLaren e Lamborghini.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#060709",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="pt-br"
-      className={`${plusJakarta.variable} ${syne.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      lang="pt-BR"
+      data-scroll-behavior="smooth"
+      className={`${archivo.variable} ${serif.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">
-        {children}
+      <body>
+        <a className="skip-link" href="#conteudo">
+          Pular para o conteúdo
+        </a>
+        <SiteHeader />
+        <div id="conteudo">{children}</div>
         <Footer />
+        <CompareTray />
+        <CommandPalette />
+        <MotionRuntime />
+        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );

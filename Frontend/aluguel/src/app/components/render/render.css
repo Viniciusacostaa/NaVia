@@ -1,0 +1,117 @@
+.car-render {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.car-sheen {
+  transform: translateX(-60%);
+  transition: transform 1600ms var(--ease-out);
+}
+
+.car-head {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+}
+
+.car-tail {
+  filter: drop-shadow(0 0 5px rgba(255, 31, 61, 0.9));
+}
+
+.car-spokes {
+  transition: transform 1400ms var(--ease-out);
+}
+
+[data-stage]:hover .car-sheen,
+[data-stage]:focus-within .car-sheen,
+.is-active .car-sheen {
+  transform: translateX(60%);
+}
+
+[data-stage]:hover .car-spokes,
+[data-stage]:focus-within .car-spokes {
+  transform: rotate(-200deg);
+}
+
+/* Palco de estúdio */
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 55% at 50% 38%, color-mix(in srgb, var(--paint, #888) 26%, transparent), transparent 70%),
+    radial-gradient(90% 60% at 50% 110%, rgba(255, 255, 255, 0.07), transparent 60%),
+    linear-gradient(180deg, #0d0e13, #07080a 70%);
+}
+
+.stage::before {
+  /* softbox superior */
+  content: "";
+  position: absolute;
+  top: -18%;
+  left: 18%;
+  right: 18%;
+  height: 42%;
+  z-index: -1;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 255, 0.12), transparent 70%);
+  filter: blur(10px);
+}
+
+.stage::after {
+  /* linha do piso */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 74%;
+  height: 1px;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+}
+
+.stage-car {
+  position: absolute;
+  inset: 8% 6% 2%;
+  display: grid;
+  place-items: center;
+}
+
+.stage-car .car-render {
+  max-height: 100%;
+  transform: translateZ(0);
+  transition: transform 900ms var(--ease-out);
+}
+
+[data-stage]:hover .stage-car .car-render {
+  transform: scale(1.03) translateX(-1%);
+}
+
+.stage-tag {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 2;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.stage-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.stage-photo img {
+  object-fit: cover;
+  transition: transform 1400ms var(--ease-out);
+}
+
+[data-stage]:hover .stage-photo img {
+  transform: scale(1.05);
+}
